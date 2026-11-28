@@ -2,40 +2,45 @@ import { Star } from 'lucide-react'
 
 const reviews = [
   {
-    quote: 'My skin has never been this calm. The serum faded my dark spots in about six weeks.',
+    quote: 'The Elena dress is the most complimented thing I own. The linen softens beautifully with every wash.',
     name: 'Amara J.',
-    detail: 'Combination skin',
+    item: 'Elena Linen Wrap Dress',
   },
   {
-    quote: 'Finally a cleanser that doesn’t leave me tight. The whole ritual takes me five minutes.',
-    name: 'Lena M.',
-    detail: 'Sensitive skin',
+    quote: 'Finally trousers that fit my waist and hips without tailoring. The fit notes were spot on.',
+    name: 'Sofia R.',
+    item: 'Colette Wide-Leg Trouser',
   },
   {
-    quote: 'The barrier cream got me through winter with zero flaking. I’ve already bought a refill.',
-    name: 'Daniel R.',
-    detail: 'Dry skin',
+    quote: 'Beautifully made, arrived wrapped in tissue, and the cardigan is warm without any itch. Worth every penny.',
+    name: 'Hannah L.',
+    item: 'Ines Ribbed Cardigan',
   },
 ]
 
 export function Testimonials() {
   return (
-    <section id="reviews" className="scroll-mt-16 bg-secondary/50">
-      <div className="mx-auto max-w-7xl px-6 py-20 md:py-28">
-        <h2 className="text-center font-serif text-4xl tracking-tight md:text-5xl">Loved by real skin</h2>
-        <ul className="mt-14 grid gap-6 md:grid-cols-3">
+    <section id="reviews" className="bg-primary py-20 text-primary-foreground">
+      <div className="mx-auto max-w-7xl px-6">
+        <div className="mb-12 flex flex-col gap-2 text-center">
+          <p className="text-xs tracking-[0.3em] text-primary-foreground/60 uppercase">4.9 average from 3,200+ reviews</p>
+          <h2 className="font-serif text-4xl md:text-5xl">Worn & loved</h2>
+        </div>
+        <ul className="grid gap-6 md:grid-cols-3">
           {reviews.map((r) => (
             <li key={r.name}>
-              <figure className="flex h-full flex-col gap-6 rounded-3xl bg-background p-8">
-                <div className="flex gap-1 text-accent" role="img" aria-label="5 out of 5 stars">
-                  {Array.from({ length: 5 }).map((_, idx) => (
-                    <Star key={idx} className="size-4 fill-current" aria-hidden="true" />
+              <figure className="flex h-full flex-col gap-5 border border-primary-foreground/15 p-8">
+                <div className="flex gap-1" role="img" aria-label="5 out of 5 stars">
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <Star key={i} className="size-4 fill-current" aria-hidden="true" />
                   ))}
                 </div>
-                <blockquote className="flex-1 font-serif text-xl leading-snug">{`“${r.quote}”`}</blockquote>
+                <blockquote className="flex-1 font-serif text-xl leading-relaxed text-pretty">
+                  &ldquo;{r.quote}&rdquo;
+                </blockquote>
                 <figcaption className="text-sm">
                   <span className="font-medium">{r.name}</span>
-                  <span className="text-muted-foreground"> · {r.detail}</span>
+                  <span className="block text-xs text-primary-foreground/60">Bought: {r.item}</span>
                 </figcaption>
               </figure>
             </li>

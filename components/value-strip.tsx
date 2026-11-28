@@ -1,20 +1,23 @@
-import { Leaf, FlaskConical, Recycle, Rabbit } from 'lucide-react'
+import { Leaf, RotateCcw, Ruler, Truck } from 'lucide-react'
 
 const values = [
-  { icon: Leaf, label: 'Plant-powered actives' },
-  { icon: FlaskConical, label: 'Dermatologist tested' },
-  { icon: Rabbit, label: 'Cruelty-free & vegan' },
-  { icon: Recycle, label: 'Refillable packaging' },
+  { icon: Leaf, title: 'Natural fabrics', text: 'Linen, silk, wool & cashmere' },
+  { icon: Ruler, title: 'Sizes XS–3XL', text: 'Fit notes on every piece' },
+  { icon: Truck, title: 'Free shipping', text: 'On orders over $150' },
+  { icon: RotateCcw, title: '30-day returns', text: 'Easy, no questions asked' },
 ]
 
 export function ValueStrip() {
   return (
-    <section aria-label="Our promises" className="border-y border-border bg-secondary/50">
+    <section aria-label="Why shop with us" className="border-y border-border bg-card">
       <ul className="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-6 py-8 md:grid-cols-4">
-        {values.map(({ icon: Icon, label }) => (
-          <li key={label} className="flex items-center gap-3 text-sm">
-            <Icon className="size-5 shrink-0 text-primary" aria-hidden="true" />
-            {label}
+        {values.map(({ icon: Icon, title, text }) => (
+          <li key={title} className="flex items-center gap-3">
+            <Icon className="size-5 shrink-0 text-accent" aria-hidden="true" />
+            <div>
+              <p className="text-sm font-medium">{title}</p>
+              <p className="text-xs text-muted-foreground">{text}</p>
+            </div>
           </li>
         ))}
       </ul>

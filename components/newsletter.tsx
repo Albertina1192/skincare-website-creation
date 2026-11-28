@@ -6,14 +6,15 @@ export function Newsletter() {
   const [submitted, setSubmitted] = useState(false)
 
   return (
-    <section className="mx-auto max-w-3xl px-6 py-20 text-center md:py-28">
-      <h2 className="text-balance font-serif text-4xl tracking-tight md:text-5xl">Get 15% off your first ritual</h2>
-      <p className="mx-auto mt-4 max-w-md text-muted-foreground">
-        Join our list for skin tips, early access to new launches, and a welcome gift.
+    <section className="mx-auto max-w-3xl px-6 py-24 text-center">
+      <p className="text-xs tracking-[0.3em] text-accent uppercase">The Odette Letter</p>
+      <h2 className="mt-3 font-serif text-4xl text-balance md:text-5xl">Early access to new collections</h2>
+      <p className="mx-auto mt-4 max-w-md text-pretty text-muted-foreground">
+        Join for first look at new arrivals, styling notes and 10% off your first order.
       </p>
       {submitted ? (
-        <p role="status" className="mt-8 font-medium text-primary">
-          Thank you — check your inbox for your code.
+        <p role="status" className="mt-8 font-serif text-2xl text-accent">
+          Thank you — your welcome code is on its way.
         </p>
       ) : (
         <form
@@ -23,20 +24,20 @@ export function Newsletter() {
             setSubmitted(true)
           }}
         >
-          <label htmlFor="email" className="sr-only">
+          <label htmlFor="newsletter-email" className="sr-only">
             Email address
           </label>
           <input
-            id="email"
+            id="newsletter-email"
             type="email"
             required
             autoComplete="email"
-            placeholder="you@example.com"
-            className="h-12 flex-1 rounded-full border border-input bg-background px-5 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            placeholder="Your email address"
+            className="flex-1 border border-input bg-background px-4 py-3 text-sm outline-none focus-visible:border-foreground"
           />
           <button
             type="submit"
-            className="h-12 rounded-full bg-accent px-7 text-sm font-medium text-accent-foreground transition-opacity hover:opacity-90"
+            className="bg-primary px-7 py-3 text-xs tracking-[0.2em] text-primary-foreground uppercase transition-opacity hover:opacity-90"
           >
             Subscribe
           </button>
